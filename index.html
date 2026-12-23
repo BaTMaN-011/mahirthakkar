@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,6 +21,11 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%235cf2d0'%3EMT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Apply saved theme before paint (no flash) -->
+  <script>
+    try { var t = localStorage.getItem("mt-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,9 +53,17 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#beyond">Beyond</a>
+      <a href="#guestbook">Guestbook</a>
       <a href="#contact" class="nav__cta">Contact</a>
     </nav>
-    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <div class="nav__tools">
+      <button class="icon-btn mono" id="termOpen" type="button" aria-label="Open command terminal" title="Terminal ( / )">&gt;_</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light mode" title="Toggle theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
 
   <main id="top">
@@ -87,7 +100,9 @@
           <div class="hero__cta reveal">
             <a href="#projects" class="btn btn--primary">See my work <span aria-hidden="true">→</span></a>
             <a href="#contact" class="btn btn--ghost">Get in touch</a>
+            <a href="Mahir_Thakkar_CV.pdf" class="btn btn--ghost" download>CV <span aria-hidden="true">↓</span></a>
           </div>
+          <p class="hero__hint mono reveal">psst — press <kbd>/</kbd> to open the terminal</p>
         </div>
 
         <div class="hero__visual reveal" aria-hidden="true">
@@ -115,6 +130,19 @@
         <p class="stat__num"><span data-count="42.2" data-dec="1">0</span><small>km</small></p>
         <p class="stat__label">Full marathon, finished</p>
       </div>
+    </section>
+
+    <!-- NOW — edit these lines whenever things change, and update the date -->
+    <section class="now" id="now" aria-labelledby="nowTitle">
+      <div class="now__head reveal">
+        <p class="mono now__title" id="nowTitle"><span class="pulse"></span> NOW</p>
+        <p class="mono now__date">updated Dec 2026</p>
+      </div>
+      <ul class="now__list">
+        <li class="reveal"><span class="mono now__k">building</span><span>MechaCAD — growing it from a 2D drawing tool into a CAE studio</span></li>
+        <li class="reveal"><span class="mono now__k">studying</span><span>Class XII boards + JEE Main &amp; Advanced prep</span></li>
+        <li class="reveal"><span class="mono now__k">learning</span><span>French, one day at a time — 100+ day streak</span></li>
+      </ul>
     </section>
 
     <!-- ABOUT -->
@@ -207,7 +235,6 @@
 
         <div class="project__visual blueprint" aria-hidden="true">
           <svg viewBox="0 0 520 320" class="bp">
-            <!-- outline -->
             <path class="bp-draw bp-main" d="M110 70 H350 A20 20 0 0 1 370 90 V230 A20 20 0 0 1 350 250 H110 A20 20 0 0 1 90 230 V90 A20 20 0 0 1 110 70 Z" />
             <circle class="bp-draw bp-main" cx="230" cy="160" r="38" />
             <circle class="bp-draw bp-main" cx="230" cy="160" r="22" />
@@ -215,16 +242,13 @@
             <circle class="bp-draw bp-main" cx="330" cy="110" r="9" />
             <circle class="bp-draw bp-main" cx="130" cy="210" r="9" />
             <circle class="bp-draw bp-main" cx="330" cy="210" r="9" />
-            <!-- centre lines -->
             <path class="bp-draw bp-center" d="M70 160 H390 M230 50 V270" />
-            <!-- dims -->
             <path class="bp-draw bp-dim" d="M90 285 H370 M90 255 V292 M370 255 V292" />
             <path class="bp-draw bp-dim" d="M405 70 H412 M405 250 H412 M410 70 V250" />
             <path class="bp-draw bp-dim" d="M257 133 L300 92 H340" />
             <text class="bp-text" x="230" y="300" text-anchor="middle">140</text>
             <text class="bp-text" x="428" y="164">90</text>
             <text class="bp-text" x="304" y="86">Ø44</text>
-            <!-- title block -->
             <g class="bp-title">
               <rect x="20" y="16" width="160" height="34" />
               <text x="28" y="31">MECHACAD · SHEET 01</text>
@@ -234,77 +258,33 @@
         </div>
       </article>
 
-      <!-- Collision-avoidance car -->
-      <article class="project project--feature project--flip reveal">
-        <div class="project__visual blueprint" aria-hidden="true">
-          <svg viewBox="0 0 520 320" class="bp">
-            <defs>
-              <radialGradient id="beamGrad" cx="260" cy="200" r="175" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#5cf2d0" stop-opacity="0.32" />
-                <stop offset="1" stop-color="#5cf2d0" stop-opacity="0" />
-              </radialGradient>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#5cf2d0" />
-              </marker>
-            </defs>
-
-            <!-- sensor range arcs -->
-            <path class="bp-draw bp-center" d="M199.4 165 A70 70 0 0 1 320.6 165" />
-            <path class="bp-draw bp-center" d="M156.1 140 A120 120 0 0 1 363.9 140" />
-            <path class="bp-draw bp-center" d="M112.8 115 A170 170 0 0 1 407.2 115" />
-
-            <!-- sweeping ultrasonic beam -->
-            <g class="rd-beam">
-              <path d="M260 200 L229.6 27.7 A175 175 0 0 1 290.4 27.7 Z" fill="url(#beamGrad)" />
-              <path d="M260 200 L260 25" stroke="#5cf2d0" stroke-opacity="0.7" stroke-width="1" />
-            </g>
-
-            <!-- obstacle -->
-            <g class="rd-obstacle">
-              <rect x="181" y="97" width="26" height="18" rx="2" />
-              <text x="168" y="88">OBSTACLE</text>
-            </g>
-
-            <!-- clear path -->
-            <path class="bp-draw bp-dim" d="M262 186 C 266 140, 300 112, 352 98" marker-end="url(#arrow)" />
-            <text class="bp-text" x="358" y="94">CLEAR PATH</text>
-
-            <!-- car, top view -->
-            <rect class="bp-draw bp-main" x="225" y="204" width="70" height="96" rx="8" />
-            <rect class="bp-draw bp-main" x="210" y="212" width="12" height="26" rx="3" />
-            <rect class="bp-draw bp-main" x="298" y="212" width="12" height="26" rx="3" />
-            <rect class="bp-draw bp-main" x="210" y="266" width="12" height="26" rx="3" />
-            <rect class="bp-draw bp-main" x="298" y="266" width="12" height="26" rx="3" />
-            <rect class="bp-draw bp-main" x="246" y="195" width="28" height="9" rx="2" />
-            <circle class="bp-draw bp-main" cx="254" cy="199.5" r="3" />
-            <circle class="bp-draw bp-main" cx="266" cy="199.5" r="3" />
-            <rect class="bp-draw bp-faint" x="236" y="222" width="48" height="30" rx="2" />
-            <rect class="bp-draw bp-faint" x="238" y="262" width="44" height="9" rx="4" />
-            <rect class="bp-draw bp-faint" x="238" y="276" width="44" height="9" rx="4" />
-
-            <!-- callouts -->
-            <path class="bp-draw bp-dim" d="M276 199 L330 236 H430" />
-            <text class="bp-text" x="336" y="230">HC-SR04 · SERVO</text>
-            <path class="bp-draw bp-dim" d="M222 250 L180 274 H90" />
-            <text class="bp-text" x="90" y="268">BLUETOOTH · PHONE</text>
-
-            <!-- title block -->
-            <g class="bp-title">
-              <rect x="20" y="16" width="160" height="34" />
-              <text x="28" y="31">FIG. 02 · TOP VIEW</text>
-              <text x="28" y="44">4WD · ULTRASONIC SWEEP</text>
-            </g>
-          </svg>
+      <!-- Collision-avoidance car + live simulator -->
+      <article class="project project--feature project--flip project--sim reveal" id="sim">
+        <div class="project__visual blueprint sim">
+          <canvas id="simCanvas" aria-label="Robot car simulator. Drag the blocks and the car steers around them."></canvas>
+          <div class="sim__hud mono" aria-hidden="true">
+            <span>FIG. 02 · LIVE SIM</span>
+            <span id="simState">DRIVE</span>
+          </div>
+          <div class="sim__controls">
+            <button type="button" class="sim__btn mono" id="simAdd">+ block</button>
+            <button type="button" class="sim__btn mono" id="simPause">pause</button>
+            <button type="button" class="sim__btn mono" id="simReset">reset</button>
+          </div>
+          <p class="sim__hint mono" id="simHint">drag the blocks — the car finds its own way</p>
         </div>
 
         <div class="project__body">
-          <div class="project__meta mono"><span>Hardware · Team project</span></div>
+          <div class="project__meta mono"><span>Hardware · Team project</span><span class="tag">Try it ←</span></div>
           <h3>Collision-Avoidance Car</h3>
           <p class="project__sub">4WD robot with Bluetooth control and an autonomous safety override.</p>
           <p>
             An ultrasonic sensor on a servo sweeps the path ahead. When something gets too close the car
             stops, scans left and right, and turns toward the clearer side. In Bluetooth mode, driven from
             a phone, the same sensing steps in before a crash.
+          </p>
+          <p class="project__note">
+            The simulator runs that same logic: sweep, stop, look left, look right, turn to the clearer side.
           </p>
           <ul class="tags mono">
             <li>Arduino</li><li>C++</li><li>HC-SR04</li><li>L293D</li><li>Servo</li><li>Bluetooth</li>
@@ -359,46 +339,120 @@
       </div>
     </section>
 
+    <!-- GUESTBOOK -->
+    <section class="section" id="guestbook">
+      <div class="section__head reveal">
+        <span class="section__idx mono">04</span>
+        <h2>Guestbook</h2>
+        <span class="visits mono" id="visits" hidden>you're visitor <b id="visitNum">#—</b></span>
+      </div>
+
+      <div class="gb">
+        <form class="gb__form panel reveal" id="gbForm" novalidate>
+          <p class="panel__title mono">// sign the guestbook</p>
+          <label class="field">
+            <span class="field__k mono">name</span>
+            <input name="name" type="text" maxlength="40" autocomplete="nickname" required placeholder="What should I call you?" />
+          </label>
+          <label class="field">
+            <span class="field__k mono">note <span class="field__count" id="gbCount">0/280</span></span>
+            <textarea name="message" maxlength="280" rows="3" required placeholder="Say hi, leave a tip, drop a chess opening…"></textarea>
+          </label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Sign <span aria-hidden="true">→</span></button>
+            <p class="form__status mono" id="gbStatus" role="status"></p>
+          </div>
+          <p class="form__fine">Notes are public. No links, keep it kind.</p>
+        </form>
+
+        <div class="gb__wall reveal" aria-live="polite">
+          <ul class="gb__list" id="gbList">
+            <li class="gb__empty mono">loading notes…</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="section contact" id="contact">
       <div class="section__head reveal">
-        <span class="section__idx mono">04</span>
+        <span class="section__idx mono">05</span>
         <h2>Contact</h2>
       </div>
 
       <h3 class="contact__title reveal">Let's build something<br /><span class="grad">that moves.</span></h3>
 
-      <div class="contact__grid">
-        <button class="contact__item reveal" id="copyEmail" data-email="mahirht2009@gmail.com" type="button">
-          <span class="mono contact__k">Email</span>
-          <span class="contact__v">mahirht2009@gmail.com</span>
-          <span class="mono contact__hint" id="copyHint">click to copy</span>
-        </button>
-        <a class="contact__item reveal" href="tel:+919313926090">
-          <span class="mono contact__k">Phone</span>
-          <span class="contact__v">+91 93139 26090</span>
-          <span class="mono contact__hint">call ↗</span>
-        </a>
-        <a class="contact__item reveal" href="https://www.linkedin.com/in/mahir-thakkar-4ab30a368/" target="_blank" rel="noopener">
-          <span class="mono contact__k">LinkedIn</span>
-          <span class="contact__v">in/mahir-thakkar</span>
-          <span class="mono contact__hint">open ↗</span>
-        </a>
-        <!-- GitHub: replace YOUR-USERNAME below with your GitHub username, then remove the hidden attribute -->
-        <a class="contact__item reveal" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener" id="githubLink" hidden>
-          <span class="mono contact__k">GitHub</span>
-          <span class="contact__v">github.com/YOUR-USERNAME</span>
-          <span class="mono contact__hint">open ↗</span>
-        </a>
+      <div class="contact__layout">
+        <form class="contact__form panel reveal" id="contactForm" novalidate>
+          <p class="panel__title mono">// send me a message</p>
+          <div class="field-row">
+            <label class="field">
+              <span class="field__k mono">name</span>
+              <input name="name" type="text" maxlength="80" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span class="field__k mono">your email</span>
+              <input name="email" type="email" maxlength="120" autocomplete="email" required />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__k mono">message</span>
+            <textarea name="message" rows="5" maxlength="3000" required placeholder="Project idea, collab, question, chess game…"></textarea>
+          </label>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Send message <span aria-hidden="true">→</span></button>
+            <p class="form__status mono" id="contactStatus" role="status"></p>
+          </div>
+        </form>
+
+        <div class="contact__grid">
+          <button class="contact__item reveal" id="copyEmail" data-email="mahirht2009@gmail.com" type="button">
+            <span class="mono contact__k">Email</span>
+            <span class="contact__v">mahirht2009@gmail.com</span>
+            <span class="mono contact__hint" id="copyHint">click to copy</span>
+          </button>
+          <a class="contact__item reveal" href="https://www.linkedin.com/in/mahir-thakkar-4ab30a368/" target="_blank" rel="noopener">
+            <span class="mono contact__k">LinkedIn</span>
+            <span class="contact__v">in/mahir-thakkar</span>
+            <span class="mono contact__hint">connect ↗</span>
+          </a>
+          <a class="contact__item reveal" href="https://github.com/BaTMaN-011" target="_blank" rel="noopener">
+            <span class="mono contact__k">GitHub</span>
+            <span class="contact__v">BaTMaN-011</span>
+            <span class="mono contact__hint">see my code ↗</span>
+          </a>
+          <a class="contact__item reveal" href="Mahir_Thakkar_CV.pdf" download>
+            <span class="mono contact__k">CV</span>
+            <span class="contact__v">Mahir_Thakkar_CV.pdf</span>
+            <span class="mono contact__hint">download ↓</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer mono">
     <span>© <span id="year">2026</span> Mahir Thakkar</span>
-    <span>Designed &amp; built in Surat, India</span>
     <a href="#top">Back to top ↑</a>
   </footer>
+
+  <!-- TERMINAL -->
+  <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Command terminal" hidden>
+    <div class="term__window">
+      <div class="term__bar mono">
+        <span class="term__dots"><i></i><i></i><i></i></span>
+        <span>mahir@portfolio: ~</span>
+        <button type="button" class="term__close" id="termClose" aria-label="Close terminal">esc</button>
+      </div>
+      <div class="term__out mono" id="termOut"></div>
+      <form class="term__line mono" id="termForm" autocomplete="off">
+        <span class="term__prompt">mahir@portfolio:~$</span>
+        <input id="termInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Command" />
+      </form>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

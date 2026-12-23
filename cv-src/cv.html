@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mahir Thakkar — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* Source for Mahir_Thakkar_CV.pdf — edit this, then re-print to PDF (A4). */
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 210mm; height: 297mm; padding: 16mm 17mm 14mm;
+    font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 10pt; line-height: 1.5;
+    color: #12151c; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 10pt; border-bottom: 1.5pt solid #12151c; }
+  h1 { font-size: 30pt; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .role { margin-top: 6pt; font-size: 10.5pt; color: #0a8f75; }
+  .links { text-align: right; font-size: 8.6pt; line-height: 1.7; color: #3b4150; }
+  .links a { color: inherit; text-decoration: none; }
+  .profile { margin: 12pt 0 4pt; font-size: 10.5pt; color: #2a2f3b; }
+  section { margin-top: 13pt; }
+  h2 { font-size: 8pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #0a8f75; padding-bottom: 4pt; border-bottom: 0.6pt solid #d9dce3; margin-bottom: 8pt; }
+  .item + .item { margin-top: 9pt; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .item-title { font-size: 11pt; font-weight: 600; letter-spacing: -0.01em; }
+  .item-meta { font-size: 8.4pt; color: #6a7080; white-space: nowrap; }
+  .item-sub { font-size: 9.2pt; color: #4a5060; margin-top: 1pt; }
+  ul { margin: 4pt 0 0 12pt; }
+  li { margin-top: 2pt; color: #2a2f3b; }
+  li::marker { color: #0a8f75; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22pt; }
+  .skills { display: flex; flex-wrap: wrap; gap: 5pt; }
+  .skill { font-size: 8.6pt; padding: 2pt 7pt; border: 0.6pt solid #c9cdd6; border-radius: 10pt; }
+  .kv { display: grid; grid-template-columns: 74pt 1fr; gap: 4pt 10pt; font-size: 9.4pt; }
+  .kv dt { color: #6a7080; }
+  footer { position: absolute; bottom: 11mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 7.6pt; color: #9096a4; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Mahir Thakkar</h1>
+      <p class="role mono">&gt; Aspiring Mechatronics &amp; Robotics Engineer</p>
+    </div>
+    <div class="links mono">
+      <a href="mailto:mahirht2009@gmail.com">mahirht2009@gmail.com</a><br />
+      <a href="https://mahirthakkar.vercel.app">mahirthakkar.vercel.app</a><br />
+      <a href="https://www.linkedin.com/in/mahir-thakkar-4ab30a368/">linkedin.com/in/mahir-thakkar-4ab30a368</a><br />
+      <a href="https://github.com/BaTMaN-011">github.com/BaTMaN-011</a> · Surat, India
+    </div>
+  </header>
+
+  <p class="profile">
+    Class XII science student who builds the software that designs machines — and the machines themselves.
+    Self-taught Python developer behind MechaCAD, a CAD &amp; CAE application for engineering drawing, with hands-on
+    robotics experience in Arduino and sensors. Aiming for a degree in mechatronics &amp; robotics.
+  </p>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Hills High School, Surat — CBSE</span>
+        <span class="item-meta mono">Grades 1–12 · Class of 2027</span>
+      </div>
+      <p class="item-sub">Class XII Science: Physics, Chemistry, Mathematics, Computer Science, English</p>
+      <ul>
+        <li>Preparing for JEE Main &amp; Advanced alongside school; self-studied calculus well beyond the syllabus.</li>
+        <li>Mathematics is my strongest subject — consistently the top maths score in my class.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">MechaCAD — CAD &amp; CAE studio</span>
+        <span class="item-meta mono">Founder &amp; sole developer · in development</span>
+      </div>
+      <ul>
+        <li>Desktop application written from scratch in Python for 2D engineering drawing.</li>
+        <li>Parts carry materials and estimated mass; assemblies roll up into a bill of materials with total mass and warnings for missing data.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Collision-Avoidance Car</span>
+        <span class="item-meta mono">Hardware · team project</span>
+      </div>
+      <ul>
+        <li>Four-wheel-drive Arduino robot: HC-SR04 ultrasonic sensor on a servo, L293D motor-driver shield, 18650 Li-ion power.</li>
+        <li>Stops when an obstacle is inside the threshold, scans left and right, and turns toward the clearer path.</li>
+        <li>Bluetooth control from a phone, with the same sensing acting as an automatic override before a crash.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">mahirthakkar.vercel.app — personal site</span>
+        <span class="item-meta mono">HTML · CSS · JavaScript · serverless</span>
+      </div>
+      <ul>
+        <li>Hand-written 3D wireframe renderer, an interactive robot-car simulator, a command terminal and a live guestbook.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>Skills</h2>
+      <div class="skills">
+        <span class="skill">Python</span><span class="skill">C++ / Arduino</span><span class="skill">SQL / MySQL</span>
+        <span class="skill">CAD / CAE</span><span class="skill">Sensors &amp; actuators</span><span class="skill">Calculus</span>
+        <span class="skill">AI fundamentals</span><span class="skill">HTML / CSS / JS</span><span class="skill">Git</span>
+      </div>
+      <dl class="kv" style="margin-top:10pt">
+        <dt>Languages</dt><dd>English, Hindi · learning French</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Beyond the desk</h2>
+      <dl class="kv">
+        <dt>Chess</dt><dd>FIDE-rated classical player · peak chess.com 1650</dd>
+        <dt>Running</dt><dd>One full marathon, two half marathons</dd>
+        <dt>Powerlifting</dt><dd>420 kg total at 77 kg bodyweight</dd>
+        <dt>Speedcubing</dt><dd>3×3 personal best 14.2 s</dd>
+        <dt>Outdoors</dt><dd>Himalayan environment camp, Dalhousie</dd>
+      </dl>
+    </section>
+  </div>
+
+  <footer class="mono">
+    <span>Mahir Thakkar · CV</span>
+    <span>Updated December 2026</span>
+  </footer>
+</body>
+</html>
