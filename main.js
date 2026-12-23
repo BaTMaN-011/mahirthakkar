@@ -731,32 +731,49 @@
       if (bad.length) { say(`check your ${bad.join(", ")}`, "is-err"); return; }
       if (data._honey) { say("sent ✓", "is-ok"); form.reset(); return; }
 
-      btn.disabled = true;
-      say("sending…");
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      const msg = { name: data.name.trim(), email: data.email.trim(), message: data.message.trim() };
+
+      // Email copy via FormSubmit. It can take 15s+ to answer, so it is never
+      // what the visitor waits on when the inbox save works.
+      const emailIt = (timeoutMs) => {
+        const ctl = new AbortController();
+        const timer = timeoutMs ? setTimeout(() => ctl.abort(), timeoutMs) : 0;
+        return fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
           method: "POST",
+          keepalive: true,
+          signal: ctl.signal,
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            name: data.name.trim(),
-            email: data.email.trim(),
-            message: data.message.trim(),
-            _replyto: data.email.trim(),
-            _subject: `Portfolio message from ${data.name.trim()}`,
+            ...msg,
+            _replyto: msg.email,
+            _subject: `Portfolio message from ${msg.name}`,
             _template: "table",
             _captcha: "false",
           }),
+        }).finally(() => clearTimeout(timer));
+      };
+
+      btn.disabled = true;
+      say("sending…");
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(msg),
         });
         const out = await res.json().catch(() => ({}));
-        if (res.ok && String(out.success) === "true") {
+        if (res.ok) {
           say("sent ✓ — I'll get back to you soon", "is-ok");
           form.reset();
-        } else if (/activat/i.test(out.message || "")) {
-          say("sent ✓ (first message — check inbox to activate the form)", "is-ok");
-          form.reset();
-        } else {
-          throw new Error(out.message || res.statusText);
+          emailIt().catch(() => {});
+          return;
         }
+        if (res.status === 400 || res.status === 429) { say(out.error || "couldn't send", "is-err"); return; }
+        // Inbox unavailable: fall back to waiting on the email service.
+        const r = await emailIt(25000);
+        if (!r.ok) throw new Error(r.statusText);
+        say("sent ✓ — I'll get back to you soon", "is-ok");
+        form.reset();
       } catch {
         say(`couldn't send — email me at ${EMAIL}`, "is-err");
       } finally {
