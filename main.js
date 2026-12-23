@@ -215,11 +215,6 @@
     setTimeout(() => (hint.textContent = "click to copy"), 2000);
   });
 
-  /* ---------- Blueprint path lengths ---------- */
-  $$(".bp-draw").forEach((p) => {
-    try { p.style.setProperty("--len", Math.ceil(p.getTotalLength()) + 2); } catch { /* noop */ }
-  });
-
   /* =========================================================
      3D wireframe gear train (hero)
      ========================================================= */
@@ -972,12 +967,14 @@
       } },
       projects: { d: "what I've built", run() {
         line([acc("MechaCAD"), dim("  · in development")]);
-        line("  CAD & CAE studio in Python — 2D drawing, materials, mass, BOM roll-ups.");
+        line("  Desktop app: 2D drawing, parts lists, truss analysis, PID motor lab.");
+        line(dim("  type mechacad to see it"));
         line([acc("Collision-Avoidance Car"), dim("  · hardware")]);
         line("  4WD Arduino robot: ultrasonic sweep, stop, scan, turn to the clearer side.");
         gap();
         line(dim("try: sim  (drive the car yourself)"));
       } },
+      mechacad: { d: "see the MechaCAD demo", run() { location.href = "mechacad.html"; } },
       sim: { d: "open the robot car simulator", run() { go("#sim"); sim.play(); } },
       now: { d: "what I'm up to right now", run() {
         $$("#now li").forEach((li) => line([ind(li.children[0].textContent.padEnd(10)), li.children[1].textContent]));

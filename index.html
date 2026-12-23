@@ -159,8 +159,9 @@
             the kind where code, circuits and moving parts meet.
           </p>
           <p>
-            I taught myself Python well past the school syllabus and used it to build
-            <strong>MechaCAD</strong>, my own CAD application for engineering drawing. On the hardware side
+            I taught myself Python well past the school syllabus. My main project is
+            <a href="mechacad.html"><strong>MechaCAD</strong></a>, a desktop app for drawing parts and checking whether
+            they hold up. On the hardware side
             I've built an Arduino robot car that sees obstacles and steers around them. Mechatronics is
             where both of those meet, and that's what I want to study.
           </p>
@@ -219,43 +220,24 @@
         <div class="project__body">
           <div class="project__meta mono">
             <span class="tag tag--live"><span class="pulse"></span> In development</span>
-            <span>Founder &amp; sole developer</span>
+            <span>Sole builder</span>
           </div>
           <h3>MechaCAD</h3>
-          <p class="project__sub">A CAD &amp; CAE studio for engineering drawing, built from scratch.</p>
+          <p class="project__sub">Sketch a part, weigh the assembly, and see if the structure holds.</p>
           <p>
-            A desktop application I'm writing in Python for 2D engineering drawing. It's growing into a
-            CAE studio: parts carry materials and estimated mass, and assemblies roll up into a bill of
-            materials with total mass and warnings for anything that's missing data.
+            A Windows desktop app for 2D drawing and early engineering checks. It adds up assembly mass
+            from material densities, solves trusses for stress and movement, and simulates a
+            PID-controlled motor.
           </p>
           <ul class="tags mono">
-            <li>Python</li><li>Geometry</li><li>CAD</li><li>CAE</li><li>BOM</li>
+            <li>Python</li><li>PySide6</li><li>NumPy</li><li>MySQL</li><li>SVG / DXF</li>
           </ul>
+          <a href="mechacad.html" class="btn btn--primary project__more">Watch the demo <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="project__visual blueprint" aria-hidden="true">
-          <svg viewBox="0 0 520 320" class="bp">
-            <path class="bp-draw bp-main" d="M110 70 H350 A20 20 0 0 1 370 90 V230 A20 20 0 0 1 350 250 H110 A20 20 0 0 1 90 230 V90 A20 20 0 0 1 110 70 Z" />
-            <circle class="bp-draw bp-main" cx="230" cy="160" r="38" />
-            <circle class="bp-draw bp-main" cx="230" cy="160" r="22" />
-            <circle class="bp-draw bp-main" cx="130" cy="110" r="9" />
-            <circle class="bp-draw bp-main" cx="330" cy="110" r="9" />
-            <circle class="bp-draw bp-main" cx="130" cy="210" r="9" />
-            <circle class="bp-draw bp-main" cx="330" cy="210" r="9" />
-            <path class="bp-draw bp-center" d="M70 160 H390 M230 50 V270" />
-            <path class="bp-draw bp-dim" d="M90 285 H370 M90 255 V292 M370 255 V292" />
-            <path class="bp-draw bp-dim" d="M405 70 H412 M405 250 H412 M410 70 V250" />
-            <path class="bp-draw bp-dim" d="M257 133 L300 92 H340" />
-            <text class="bp-text" x="230" y="300" text-anchor="middle">140</text>
-            <text class="bp-text" x="428" y="164">90</text>
-            <text class="bp-text" x="304" y="86">Ø44</text>
-            <g class="bp-title">
-              <rect x="20" y="16" width="160" height="34" />
-              <text x="28" y="31">MECHACAD · SHEET 01</text>
-              <text x="28" y="44">SCALE 1:2 · mm</text>
-            </g>
-          </svg>
-        </div>
+        <a class="project__visual project__shot" href="mechacad.html" aria-label="Open the MechaCAD page">
+          <img src="mechacad/truss.webp" width="1800" height="1150" loading="lazy" alt="MechaCAD solving a bridge truss, with the loaded shape drawn over the original" />
+        </a>
       </article>
 
       <!-- Collision-avoidance car + live simulator -->

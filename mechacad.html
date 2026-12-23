@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MechaCAD — Mahir Thakkar</title>
+  <meta name="description" content="MechaCAD is a Windows desktop app for 2D sketching, bills of materials, truss analysis and motor control. Built by Mahir Thakkar." />
+  <meta name="author" content="Mahir Thakkar" />
+  <meta name="theme-color" content="#05060a" />
+  <link rel="canonical" href="https://mahirthakkar.vercel.app/mechacad.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mahirthakkar.vercel.app/mechacad.html" />
+  <meta property="og:title" content="MechaCAD — Mahir Thakkar" />
+  <meta property="og:description" content="Sketch a part, weigh the assembly, and see if the structure holds." />
+  <meta property="og:image" content="https://mahirthakkar.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%235cf2d0'%3EMT%3C/text%3E%3C/svg%3E" />
+  <script>
+    try { var t = localStorage.getItem("mt-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav is-scrolled">
+    <a href="index.html#projects" class="nav__logo mono" aria-label="Back to Mahir Thakkar's portfolio">
+      <span aria-hidden="true">←</span><span class="nav__mark">MT</span><span class="nav__dot"></span>
+    </a>
+    <div class="nav__tools">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light mode" title="Toggle theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="case">
+    <header class="case__head">
+      <p class="eyebrow mono">// project 01</p>
+      <h1>MechaCAD</h1>
+      <p class="case__lede">
+        Sketch a part, weigh the assembly, and see if the structure holds.
+        A Windows desktop app that keeps the drawing and the engineering in one place.
+      </p>
+      <dl class="case__facts">
+        <div><dt class="mono">builder</dt><dd>Mahir Thakkar, solo project</dd></div>
+        <div><dt class="mono">stack</dt><dd>Python, PySide6, NumPy, MySQL</dd></div>
+        <div><dt class="mono">status</dt><dd>In development</dd></div>
+      </dl>
+    </header>
+
+    <figure class="shot">
+      <video id="demo" src="mechacad/demo.mp4" poster="mechacad/truss.webp" width="1800" height="1150"
+             controls muted loop playsinline preload="metadata"
+             aria-label="Screen demo of MechaCAD: adding a hole to a plate, viewing the parts list, solving a bridge truss and tuning a motor controller"></video>
+      <figcaption>A 28-second tour using sample data.</figcaption>
+    </figure>
+
+    <section class="case__step">
+      <div class="case__text">
+        <h2>Sketch the part</h2>
+        <p>Place rectangles and circles on a millimetre grid and drag them into position. Select a shape to read its area and perimeter. Drawings import and export as SVG and DXF.</p>
+      </div>
+      <figure class="shot"><img src="mechacad/sketch.webp" width="1800" height="1150" loading="lazy" alt="MechaCAD sketch page with a chassis plate, four mounting holes, a battery slot and a selected round cutout" /></figure>
+    </section>
+
+    <section class="case__step">
+      <div class="case__text">
+        <h2>Weigh the assembly</h2>
+        <p>Each part gets a material, a volume and a quantity. MechaCAD works out the mass from the material's density, adds up the whole assembly and warns you about parts with missing data. The list exports to CSV.</p>
+      </div>
+      <figure class="shot"><img src="mechacad/assembly.webp" width="1800" height="1150" loading="lazy" alt="MechaCAD bill of materials with six parts and a total assembly mass of 0.43 kg" /></figure>
+    </section>
+
+    <section class="case__step">
+      <div class="case__text">
+        <h2>See if it holds</h2>
+        <p>Enter joints, members, loads and supports. The solver uses the direct stiffness method to find how far each joint moves, the reaction at each support and the stress in every member. The dashed line is the loaded shape, exaggerated so you can see it.</p>
+      </div>
+      <figure class="shot"><img src="mechacad/truss.webp" width="1800" height="1150" loading="lazy" alt="MechaCAD truss analysis of a bridge with nine joints, showing its loaded shape and a peak stress of 76.982 MPa" /></figure>
+
+      <aside class="check panel">
+        <h3>Checking it by hand</h3>
+        <p>The bridge spans 4 m, stands 0.866 m tall and carries 20 kN at each of its three inner bottom joints. Its members are 600 mm² steel.</p>
+        <ol class="mono">
+          <li><span>Each support</span><b>60 ÷ 2 = 30 kN</b></li>
+          <li><span>Moment at midspan</span><b>30 × 2 − 20 × 1 = 40 kN·m</b></li>
+          <li><span>Top member force</span><b>40 ÷ 0.866 = 46.19 kN</b></li>
+          <li><span>Stress</span><b>46,190 ÷ 600 = 76.98 MPa</b></li>
+        </ol>
+        <p>MechaCAD's answer is <strong>76.982 MPa</strong>.</p>
+      </aside>
+    </section>
+
+    <section class="case__step">
+      <div class="case__text">
+        <h2>Tune the motor</h2>
+        <p>The PID lab simulates a DC motor turning to a target angle. Change the controller gains, run it again and compare the response. These are the two runs from the demo, both aiming for 90°.</p>
+        <table class="runs">
+          <thead><tr><th scope="col"></th><th scope="col">First run</th><th scope="col">Tuned</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gains (P, I, D)</th><td>3, 0.4, 0.1</td><td>9, 0.4, 1.1</td></tr>
+            <tr><th scope="row">Overshoot</th><td>33.4%</td><td>11.4%</td></tr>
+            <tr><th scope="row">Rise time</th><td>0.49 s</td><td>0.35 s</td></tr>
+            <tr><th scope="row">Settles in</th><td>Over 3 s</td><td>0.89 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot"><img src="mechacad/pid.webp" width="1800" height="1150" loading="lazy" alt="MechaCAD PID lab showing a motor settling at 90 degrees after tuning" /></figure>
+    </section>
+
+    <section class="case__step">
+      <div class="case__text">
+        <h2>Size the rest</h2>
+        <p>Smaller calculators cover gear trains, beams, cross-sections, shaft torsion, lead-screw motors and unit conversion. Results save to the project and export as reports.</p>
+      </div>
+      <figure class="shot"><img src="mechacad/gears.webp" width="1800" height="1150" loading="lazy" alt="MechaCAD gear train calculator showing a two-stage 9 to 1 reduction" /></figure>
+    </section>
+
+    <section class="case__limits">
+      <h2>What it doesn't do yet</h2>
+      <p>Sketches are limited to rectangles and circles. The truss solver is 2D and assumes small movements, and the motor is an idealised model. The results are good for learning and early estimates, not for certifying a real design.</p>
+      <div class="hero__cta">
+        <a href="https://github.com/BaTMaN-011/MechaCAD-CAE-Studio" target="_blank" rel="noopener" class="btn btn--primary">View the code <span aria-hidden="true">↗</span></a>
+        <a href="index.html#contact" class="btn btn--ghost">Ask me about it</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© 2026 Mahir Thakkar</span>
+    <a href="index.html#projects">← All projects</a>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement, btn = document.getElementById("themeToggle");
+      const paint = () => {
+        const light = root.dataset.theme === "light";
+        btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+        document.querySelector('meta[name="theme-color"]').content = light ? "#f4f5f8" : "#05060a";
+      };
+      paint();
+      btn.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        try { localStorage.setItem("mt-theme", root.dataset.theme); } catch { /* private mode */ }
+        paint();
+      });
+
+      // Play the silent demo while it is on screen, unless the visitor paused it
+      // or prefers less motion or less data.
+      const video = document.getElementById("demo");
+      const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+      if (quiet) return;
+      let auto = false, stopped = false;
+      video.addEventListener("pause", () => { if (!auto && !video.seeking) stopped = true; auto = false; });
+      video.addEventListener("play", () => { stopped = false; });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!stopped) video.play().catch(() => {}); }
+        else if (!video.paused) { auto = true; video.pause(); }
+      }, { threshold: 0.35 }).observe(video);
+    })();
+  </script>
+</body>
+</html>
